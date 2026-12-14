@@ -122,3 +122,37 @@ export const invitationSchema = z.object({
   email: z.string().trim().email("Enter a valid email address"),
   role: z.enum(["owner", "lead", "member", "viewer"]),
 });
+
+export const packageDeliverableSchema = z.object({
+  id: z.string().uuid().optional(),
+  title: z.string().trim().min(1, "Deliverable title is required").max(200),
+  category: z.string().trim().min(1, "Category is required").max(80),
+  quantity: z.coerce
+    .number()
+    .int("Quantity must be a whole number")
+    .min(1, "Quantity must be at least 1")
+    .max(10000, "Quantity is too large"),
+  description: z.string().trim().max(500).optional().nullable(),
+  due_offset_days: z.coerce
+    .number()
+    .int("Due offset must be a whole number")
+    .min(-365, "Offset must be between -365 and 365 days")
+    .max(365, "Offset must be between -365 and 365 days")
+    .optional(),
+});
+
+export const packageSchema = z.object({
+  name: z.string().trim().min(1, "Package name is required").max(120),
+  tier: z.string().trim().min(1, "Tier is required").max(50),
+  price: z.coerce
+    .number()
+    .min(0, "Price cannot be negative")
+    .max(1000000000, "Price exceeds maximum allowed value"),
+  description: z.string().trim().max(1000).optional().nullable(),
+  custom_benefits: z.array(z.string().trim().min(1).max(200)).max(30).optional(),
+  is_active: z.boolean().optional(),
+  deliverables: z
+    .array(packageDeliverableSchema)
+    .max(100, "A package can have at most 100 deliverable templates")
+    .optional(),
+});

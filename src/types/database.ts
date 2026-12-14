@@ -152,6 +152,29 @@ export interface Contact {
   company?: Pick<Company, "id" | "name" | "industry" | "domain">;
 }
 
+export const PACKAGE_TIERS: { value: string; label: string }[] = [
+  { value: "title", label: "Title" },
+  { value: "powered_by", label: "Powered By" },
+  { value: "platinum", label: "Platinum" },
+  { value: "gold", label: "Gold" },
+  { value: "silver", label: "Silver" },
+  { value: "bronze", label: "Bronze" },
+  { value: "associate", label: "Associate" },
+  { value: "in_kind", label: "In-Kind" },
+  { value: "custom", label: "Custom" },
+];
+
+export const DELIVERABLE_CATEGORIES: string[] = [
+  "Branding",
+  "Print & Offline",
+  "Digital",
+  "Social Media",
+  "On-Ground",
+  "Stage",
+  "Hospitality & Passes",
+  "Custom",
+];
+
 export interface Package {
   id: string;
   workspace_id: string;
@@ -164,6 +187,22 @@ export interface Package {
   sort_order: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface PackageDeliverable {
+  id: string;
+  package_id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  quantity: number;
+  due_offset_days: number;
+  created_at: string;
+}
+
+export interface PackageWithDeliverables extends Package {
+  deliverables: PackageDeliverable[];
+  dealsCount: number;
 }
 
 export interface Deal {
